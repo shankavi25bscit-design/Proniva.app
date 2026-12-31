@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proniva — Modern Language &amp; Pronunciation Learning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="brand" aria-label="Proniva Home">
+        <span class="brand-icon" aria-hidden="true">P</span>
+        <span class="brand-name">Proniva</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main Navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#learning-options" class="nav-link">Learning Options</a>
+        <a href="#highlights" class="nav-link">Why Proniva</a>
+        <a href="#get-started" class="nav-link">Get Started</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-ghost" id="demoBtn" type="button">Quick Tour</button>
+        <a href="#learning-options" class="btn btn-primary">Start Learning</a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Welcome Hero Section -->
+    <section class="hero" id="home">
+      <div class="hero-glow hero-glow-1" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="badge">
+            <span class="badge-dot"></span>
+            Welcome to Proniva Learning Studio
+          </div>
+          <h1 class="hero-title">
+            Speak Clearly, Learn Faster, and <span class="gradient-text">Master Every Word</span>
+          </h1>
+          <p class="hero-subtitle">
+            Proniva combines guided pronunciation practice, smart vocabulary drills, and interactive
+            learning paths so you build real-world fluency with confidence.
+          </p>
+          <div class="hero-cta">
+            <a href="#learning-options" class="btn btn-primary btn-lg">Explore Learning Options</a>
+            <button class="btn btn-outline btn-lg" id="welcomePreviewBtn" type="button">
+              Preview Daily Lesson
+            </button>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong>6+</strong>
+              <span>Learning Modes</span>
+            </div>
+            <div class="stat-item">
+              <strong>98%</strong>
+              <span>Clarity Focus</span>
+            </div>
+            <div class="stat-item">
+              <strong>10 min</strong>
+              <span>Daily Goal</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card" aria-label="Proniva Live Practice Preview">
+          <div class="card-header">
+            <span class="pill">Today's Warmup</span>
+            <span class="streak">🔥 7-Day Streak</span>
+          </div>
+          <div class="word-spotlight">
+            <p class="word-label">Pronunciation Focus</p>
+            <h2 class="word-text">Ar-tic-u-late</h2>
+            <p class="phonetic">/ɑːrˈtɪk.jə.leɪt/</p>
+            <div class="waveform" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+          <div class="card-progress">
+            <div class="progress-row">
+              <span>Accuracy Score</span>
+              <strong>94%</strong>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 94%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Learning Options Section -->
+    <section class="learning-section" id="learning-options">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Learning Options</span>
+          <h2 class="section-title">Choose How You Want to Learn Today</h2>
+          <p class="section-subtitle">
+            Pick a focused track tailored to your goals — from crisp pronunciation to fluent conversations.
+          </p>
+        </div>
+
+        <div class="filter-tabs" role="tablist" aria-label="Filter learning options">
+          <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All Options</button>
+          <button class="filter-tab" data-filter="speaking" role="tab" aria-selected="false">Speaking</button>
+          <button class="filter-tab" data-filter="vocabulary" role="tab" aria-selected="false">Vocabulary</button>
+          <button class="filter-tab" data-filter="practice" role="tab" aria-selected="false">Practice &amp; Quizzes</button>
+        </div>
+
+        <div class="options-grid" id="optionsGrid">
+          <article class="option-card" data-category="speaking">
+            <div class="option-icon icon-indigo">🎙️</div>
+            <span class="option-tag">Speaking</span>
+            <h3>Pronunciation Studio</h3>
+            <p>Break down tricky syllables, compare phonetic stress, and refine your accent step by step.</p>
+            <button class="option-btn" data-option="Pronunciation Studio" type="button">Launch Studio →</button>
+          </article>
+
+          <article class="option-card" data-category="vocabulary">
+            <div class="option-icon icon-teal">📚</div>
+            <span class="option-tag">Vocabulary</span>
+            <h3>Smart Flashcards</h3>
+            <p>Retain high-impact words effortlessly with spaced repetition and contextual examples.</p>
+            <button class="option-btn" data-option="Smart Flashcards" type="button">Open Flashcards →</button>
+          </article>
+
+          <article class="option-card" data-category="practice">
+            <div class="option-icon icon-amber">⚡</div>
+            <span class="option-tag">Practice &amp; Quizzes</span>
+            <h3>Quick Skill Quizzes</h3>
+            <p>Test your listening, spelling, and word usage in bite-sized 3-minute interactive challenges.</p>
+            <button class="option-btn" data-option="Quick Skill Quizzes" type="button">Start Quiz →</button>
+          </article>
+
+          <article class="option-card" data-category="speaking">
+            <div class="option-icon icon-rose">💬</div>
+            <span class="option-tag">Speaking</span>
+            <h3>Conversation Scenarios</h3>
+            <p>Practice interviews, presentations, and everyday dialogues in guided real-life situations.</p>
+            <button class="option-btn" data-option="Conversation Scenarios" type="button">Practice Dialogue →</button>
+          </article>
+
+          <article class="option-card" data-category="vocabulary">
+            <div class="option-icon icon-violet">🎧</div>
+            <span class="option-tag">Vocabulary</span>
+            <h3>Listening Lab</h3>
+            <p>Train your ear with native-paced audio clips, adjustable playback speed, and transcripts.</p>
+            <button class="option-btn" data-option="Listening Lab" type="button">Enter Lab →</button>
+          </article>
+
+          <article class="option-card" data-category="practice">
+            <div class="option-icon icon-emerald">🏆</div>
+            <span class="option-tag">Practice &amp; Quizzes</span>
+            <h3>Daily Streak Challenge</h3>
+            <p>Stay consistent with daily micro-goals, XP milestones, and personalized review queues.</p>
+            <button class="option-btn" data-option="Daily Streak Challenge" type="button">Join Challenge →</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Highlights Section -->
+    <section class="highlights-section" id="highlights">
+      <div class="container highlights-grid">
+        <div class="highlight-box">
+          <h3>Adaptive Pace</h3>
+          <p>Lessons adjust to your comfort level so you never feel overwhelmed or bored.</p>
+        </div>
+        <div class="highlight-box">
+          <h3>Clear Phonetics</h3>
+          <p>Visual syllable guides make complex words intuitive from your very first attempt.</p>
+        </div>
+        <div class="highlight-box">
+          <h3>Built for Consistency</h3>
+          <p>Short 10-minute sessions fit naturally into busy study or work schedules.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Get Started Banner -->
+    <section class="cta-section" id="get-started">
+      <div class="container cta-banner">
+        <div>
+          <h2>Ready to elevate your communication?</h2>
+          <p>Start your first Proniva session right from the homepage — no setup required.</p>
+        </div>
+        <a href="#learning-options" class="btn btn-primary btn-lg">Pick a Learning Option</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>© 2026 Proniva.app — Built for modern language &amp; pronunciation mastery.</p>
+      <a href="#home">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Interactive Feedback Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="scripts/app.js"></script>
+</body>
+</html>
