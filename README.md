@@ -19,3 +19,4 @@ Then open [http://localhost:3000](http://localhost:3000) in your browser.
 5. **Prompt 5**: Add personal pronoun lessons with subject and object pronouns, examples and practice questions, run the application and push and commit to GitHub.
 6. **Prompt 6**: Develop possessive pronoun lessons with clear explanations, examples, and interactive activities, run the application and push and commit into GitHub.
 7. **Prompt 7**: Create an interactive multiple-choice quiz with four options, automatic scoring, and instant feedback, run the application and push and commit into GitHub.
+8. **Prompt 8**: Add fill-in-the-blanks exercises to help users practice correct pronoun usage in sentences, run the application and push and commit into GitHub.
