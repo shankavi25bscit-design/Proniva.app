@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conversation Practice — Proniva</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/main.css" />
+  <link rel="stylesheet" href="styles/pronouns.css" />
+  <style>
+    .chat-box { display: grid; gap: 0.75rem; margin-bottom: 1.25rem; }
+    .chat-msg { padding: 0.85rem 1rem; border-radius: 12px; border: 1px solid var(--border); background: rgba(11, 15, 25, 0.65); max-width: 85%; }
+    .chat-msg.right { margin-left: auto; background: rgba(99, 102, 241, 0.16); border-color: rgba(99, 102, 241, 0.35); }
+    .chat-speaker { display: block; font-size: 0.75rem; color: #5eead4; font-weight: 700; margin-bottom: 0.2rem; }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand" aria-label="Proniva Home">
+        <span class="brand-icon" aria-hidden="true">P</span>
+        <span class="brand-name">Proniva</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="pronouns.html" class="nav-link">Pronouns</a>
+        <a href="daily-practice.html" class="nav-link">Daily</a>
+        <a href="conversations.html" class="nav-link active">Conversations</a>
+      </nav>
+      <a href="pronouns.html" class="btn btn-outline">← Study Guide</a>
+    </div>
+  </header>
+
+  <main class="pronoun-main">
+    <section class="container">
+      <span class="badge"><span class="badge-dot"></span> Real-Life Speaking</span>
+      <h1>Conversation <span class="gradient-text">Practice</span></h1>
+      <p class="hero-subtitle" style="margin-bottom: 1.5rem;">
+        Practice natural pronoun usage across school, home, workplace, and social situations.
+      </p>
+
+      <div class="filter-tabs" id="convTabs" role="tablist"></div>
+
+      <div class="pronoun-detail" id="convStage">
+        <h2 id="convTitle"></h2>
+        <div class="chat-box" id="convChat"></div>
+        <div class="practice-card" style="padding: 1.35rem;">
+          <span class="section-eyebrow">Your Turn to Reply</span>
+          <p class="quiz-sentence" id="convPrompt"></p>
+          <div class="quiz-options" id="convOptions"></div>
+          <p class="quiz-feedback" id="convFeedback" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>© 2026 Proniva.app — Real-Life Conversation Practice</p>
+      <a href="index.html">Back to Home ↑</a>
+    </div>
+  </footer>
+
+  <script src="scripts/conversations.js"></script>
+</body>
+</html>
