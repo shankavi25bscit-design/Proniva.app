@@ -92,5 +92,54 @@ document.addEventListener('DOMContentLoaded', async () => {
     </div>`
   ).join('');
 
+  // Visual weekly bar chart
+  const weeklyData = [
+    { day: 'Mon', val: 72 }, { day: 'Tue', val: 80 }, { day: 'Wed', val: 65 },
+    { day: 'Thu', val: 88 }, { day: 'Fri', val: 92 }, { day: 'Sat', val: 85 }, { day: 'Sun', val: 94 },
+  ];
+  const weeklyChart = document.getElementById('weeklyChart');
+  if (weeklyChart) {
+    weeklyChart.innerHTML = weeklyData.map((d) => `
+      <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:0.35rem; height:100%; justify-content:flex-end;">
+        <span style="font-size:0.75rem; color:#a5b4fc; font-weight:600;">${d.val}%</span>
+        <div style="width:100%; height:${d.val}%; border-radius:8px 8px 4px 4px; background:linear-gradient(180deg, var(--primary), var(--accent));"></div>
+        <span style="font-size:0.78rem; color:var(--text-muted);">${d.day}</span>
+      </div>`
+    ).join('');
+  }
+
+  // Performance report skill bars
+  const skills = [
+    { name: 'Personal Pronouns', pct: 92 },
+    { name: 'Possessive Pronouns', pct: 88 },
+    { name: 'Reflexive & Demonstrative', pct: 81 },
+    { name: 'Relative Clauses', pct: 76 },
+  ];
+  const reportBars = document.getElementById('reportBars');
+  if (reportBars) {
+    reportBars.innerHTML = skills.map((s) => `
+      <div>
+        <div class="progress-row"><span>${s.name}</span><strong>${s.pct}%</strong></div>
+        <div class="progress-bar"><div class="progress-fill" style="width:${s.pct}%"></div></div>
+      </div>`
+    ).join('');
+  }
+
+  document.getElementById('exportReportBtn')?.addEventListener('click', () => {
+    const lines = [
+      'Proniva.app Performance Report',
+      `Generated: ${new Date().toLocaleDateString()}`,
+      '',
+      ...skills.map((s) => `${s.name}: ${s.pct}%`),
+      '',
+      ...QUIZ_HISTORY.map((q) => `${q.title}: ${q.score} (${q.pct}%)`),
+    ].join('\n');
+    const blob = new Blob([lines], { type: 'text/plain' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'proniva-performance-report.txt';
+    a.click();
+  });
+
   render();
 });
