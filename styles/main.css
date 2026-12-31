@@ -4,7 +4,7 @@
   --bg-card: rgba(22, 29, 48, 0.78);
   --border: rgba(148, 163, 184, 0.16);
   --text: #f8fafc;
-  --text-muted: #94a3b8;
+  --text-muted: #b6c2d2;
   --primary: #6366f1;
   --primary-hover: #4f46e5;
   --accent: #14b8a6;
@@ -591,6 +591,81 @@ a {
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
+}
+
+/* Accessibility */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 999;
+  background: #38bdf8;
+  color: #0b0f19;
+  font-weight: 700;
+  padding: 0.65rem 1rem;
+  border-radius: 10px;
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+:focus-visible {
+  outline: 3px solid #38bdf8 !important;
+  outline-offset: 2px;
+}
+
+body.a11y-large {
+  font-size: 18px;
+}
+
+body.a11y-contrast {
+  --bg: #000000;
+  --bg-elevated: #0a0a0a;
+  --bg-card: #0a0a0a;
+  --border: rgba(255, 255, 255, 0.45);
+  --text: #ffffff;
+  --text-muted: #e2e8f0;
+}
+
+.a11y-bar {
+  position: fixed;
+  bottom: 16px;
+  left: 16px;
+  z-index: 250;
+  display: flex;
+  gap: 0.45rem;
+  background: rgba(15, 23, 42, 0.94);
+  border: 1px solid var(--border);
+  padding: 0.4rem;
+  border-radius: 12px;
+}
+
+.a11y-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.35rem 0.65rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.a11y-btn[aria-pressed="true"] {
+  background: #38bdf8;
+  color: #0b0f19;
+  border-color: #38bdf8;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
 }
 
 /* Toast */
