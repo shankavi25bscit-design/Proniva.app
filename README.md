@@ -13,3 +13,4 @@ Then open [http://localhost:3000](http://localhost:3000) in your browser.
 ## Prompt History
 
 1. **Prompt 1**: Create a modern and attractive Proniva homepage with welcome section, navigation bar, and learning options, run the application and push into GitHub.
+2. **Prompt 2**: Develop a secure login and registration page with user friendly forms and validation, run the application and push into GitHub.
