@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Pronouns Lesson — Proniva</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/main.css" />
+  <link rel="stylesheet" href="styles/pronouns.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand" aria-label="Proniva Home">
+        <span class="brand-icon" aria-hidden="true">P</span>
+        <span class="brand-name">Proniva</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="pronouns.html" class="nav-link">Pronouns</a>
+        <a href="personal-pronouns.html" class="nav-link active">Personal Pronouns</a>
+      </nav>
+      <a href="pronouns.html" class="btn btn-outline">← All Pronouns</a>
+    </div>
+  </header>
+
+  <main class="pronoun-main">
+    <section class="container pronoun-hero">
+      <span class="badge"><span class="badge-dot"></span> Lesson 1: Personal Pronouns</span>
+      <h1>Subject &amp; <span class="gradient-text">Object Pronouns</span></h1>
+      <p class="hero-subtitle">
+        Personal pronouns replace specific people or things. Choose <strong>subject pronouns</strong> when the person does the action, and <strong>object pronouns</strong> when they receive it.
+      </p>
+
+      <div class="definition-grid">
+        <article class="def-card">
+          <span class="option-tag">Doer of the Action</span>
+          <h2>Subject Pronouns</h2>
+          <p>Used before the verb as the subject of the sentence.</p>
+          <div class="word-chips" style="margin: 0.9rem 0;">
+            <span class="word-chip">I</span><span class="word-chip">you</span><span class="word-chip">he</span>
+            <span class="word-chip">she</span><span class="word-chip">it</span><span class="word-chip">we</span><span class="word-chip">they</span>
+          </div>
+          <div class="examples-list">
+            <div class="example-item"><mark>She</mark> leads the morning stand-up every Tuesday.</div>
+            <div class="example-item"><mark>They</mark> arrived early for the workshop.</div>
+          </div>
+        </article>
+
+        <article class="def-card">
+          <span class="option-tag">Receiver of the Action</span>
+          <h2>Object Pronouns</h2>
+          <p>Used after a verb or preposition (to, for, with, about).</p>
+          <div class="word-chips" style="margin: 0.9rem 0;">
+            <span class="word-chip">me</span><span class="word-chip">you</span><span class="word-chip">him</span>
+            <span class="word-chip">her</span><span class="word-chip">it</span><span class="word-chip">us</span><span class="word-chip">them</span>
+          </div>
+          <div class="examples-list">
+            <div class="example-item">The coach gave <mark>us</mark> helpful feedback.</div>
+            <div class="example-item">Please send the notes to <mark>him</mark> and <mark>me</mark>.</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="container types-section">
+      <div class="pronoun-detail">
+        <h3>Quick Subject → Object Reference</h3>
+        <div class="examples-list" id="pairList"></div>
+      </div>
+    </section>
+
+    <section class="container practice-section">
+      <div class="practice-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+          <span class="section-eyebrow">Practice Questions</span>
+          <span class="pill" id="scorePill">Score: 0 / 5</span>
+        </div>
+        <h2 id="pQuestionTitle">Question 1 of 5</h2>
+        <p class="quiz-sentence" id="pSentence"></p>
+        <div class="quiz-options" id="pOptions"></div>
+        <p class="quiz-feedback" id="pFeedback" aria-live="polite"></p>
+        <div style="display:flex; gap:0.75rem;">
+          <button class="btn btn-primary" id="pNextBtn" type="button">Next Question →</button>
+          <button class="btn btn-outline" id="pResetBtn" type="button">Restart</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>© 2026 Proniva.app — Personal Pronouns Lesson</p>
+      <a href="pronouns.html">Back to Pronouns ↑</a>
+    </div>
+  </footer>
+
+  <script src="scripts/personal-pronouns.js"></script>
+</body>
+</html>
