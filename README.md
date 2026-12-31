@@ -33,3 +33,4 @@ Then open [http://localhost:3000](http://localhost:3000) in your browser.
 19. **Prompt 19**: Make the Proniva application fully responsive and compatible with mobile, tablet, and desktop devices, run the application and push and commit into GitHub.
 20. **Prompt 20**: Implement accessibility features including readable fonts, keyboard navigation, clear colors and screen reader support, run the application and push and commit into GitHub.
 21. **Prompt 21**: Add pronunciation audio and example sentences to improve users' grammar and communication skills, run the application and push and commit into GitHub.
+22. **Prompt 22**: Develop a personalized recommendation feature that suggests lessons based on user quiz scores and learning performance, run the application and push and commit into GitHub.
