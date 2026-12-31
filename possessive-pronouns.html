@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Possessive Pronouns Lesson — Proniva</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/main.css" />
+  <link rel="stylesheet" href="styles/pronouns.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand" aria-label="Proniva Home">
+        <span class="brand-icon" aria-hidden="true">P</span>
+        <span class="brand-name">Proniva</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="pronouns.html" class="nav-link">Pronouns</a>
+        <a href="personal-pronouns.html" class="nav-link">Personal</a>
+        <a href="possessive-pronouns.html" class="nav-link active">Possessive</a>
+      </nav>
+      <a href="pronouns.html" class="btn btn-outline">← All Pronouns</a>
+    </div>
+  </header>
+
+  <main class="pronoun-main">
+    <section class="container pronoun-hero">
+      <span class="badge"><span class="badge-dot"></span> Lesson 2: Possessive Pronouns</span>
+      <h1>Show Ownership with <span class="gradient-text">Possessive Pronouns</span></h1>
+      <p class="hero-subtitle">
+        Possessive pronouns show who owns something <strong>without repeating the noun</strong>. Never add an apostrophe to them!
+      </p>
+
+      <div class="definition-grid">
+        <article class="def-card">
+          <span class="option-tag">Stands Alone</span>
+          <h2>Possessive Pronouns</h2>
+          <p>Replace both the owner and the noun (no noun follows them).</p>
+          <div class="word-chips" style="margin: 0.9rem 0;">
+            <span class="word-chip">mine</span><span class="word-chip">yours</span><span class="word-chip">his</span>
+            <span class="word-chip">hers</span><span class="word-chip">ours</span><span class="word-chip">theirs</span>
+          </div>
+          <div class="examples-list">
+            <div class="example-item">This seat is <mark>mine</mark>.</div>
+            <div class="example-item">Our team finished early; <mark>theirs</mark> is still presenting.</div>
+          </div>
+        </article>
+
+        <article class="def-card">
+          <span class="option-tag">Common Mistake</span>
+          <h2>Pronoun vs. Adjective</h2>
+          <div class="compare-box">
+            <p class="compare-good">✓ <strong>Adjective + Noun:</strong> That is <strong>my</strong> notebook.</p>
+            <p class="compare-good">✓ <strong>Possessive Pronoun:</strong> That notebook is <mark>mine</mark>.</p>
+            <p class="compare-bad">✗ <strong>Never:</strong> That notebook is your's / her's.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive Activity 1: Sentence Transformer -->
+    <section class="container types-section">
+      <div class="pronoun-detail">
+        <span class="section-eyebrow">Activity 1: Sentence Transformer</span>
+        <h3>Click a sentence to convert it using a Possessive Pronoun</h3>
+        <div class="examples-list" id="transformList"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Activity 2: Quick Quiz -->
+    <section class="container practice-section">
+      <div class="practice-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+          <span class="section-eyebrow">Activity 2: Ownership Challenge</span>
+          <span class="pill" id="posScore">Score: 0 / 5</span>
+        </div>
+        <h2 id="posTitle">Question 1 of 5</h2>
+        <p class="quiz-sentence" id="posSentence"></p>
+        <div class="quiz-options" id="posOptions"></div>
+        <p class="quiz-feedback" id="posFeedback" aria-live="polite"></p>
+        <div style="display:flex; gap:0.75rem;">
+          <button class="btn btn-primary" id="posNextBtn" type="button">Next Question →</button>
+          <button class="btn btn-outline" id="posResetBtn" type="button">Restart</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>© 2026 Proniva.app — Possessive Pronouns Lesson</p>
+      <a href="pronouns.html">Back to Pronouns ↑</a>
+    </div>
+  </footer>
+
+  <script src="scripts/possessive-pronouns.js"></script>
+</body>
+</html>
