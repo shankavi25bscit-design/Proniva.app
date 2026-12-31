@@ -30,6 +30,7 @@ const MIME_TYPES = {
 function sendJson(res, statusCode, payload, extraHeaders = {}) {
   res.writeHead(statusCode, {
     'Content-Type': 'application/json; charset=utf-8',
+    'Cache-Control': 'no-store',
     'X-Content-Type-Options': 'nosniff',
     'X-Frame-Options': 'DENY',
     'Referrer-Policy': 'strict-origin-when-cross-origin',
@@ -270,8 +271,10 @@ const server = http.createServer((req, res) => {
         res.end('Internal Server Error');
         return;
       }
+      const cacheHeader = ext === '.html' ? 'no-cache' : 'public, max-age=3600';
       res.writeHead(200, {
         'Content-Type': contentType,
+        'Cache-Control': cacheHeader,
         'X-Content-Type-Options': 'nosniff',
         'X-Frame-Options': 'DENY',
         'Referrer-Policy': 'strict-origin-when-cross-origin',
