@@ -141,5 +141,31 @@ document.addEventListener('DOMContentLoaded', async () => {
     a.click();
   });
 
+  // Personalized lesson recommendations based on skill scores
+  const recMap = {
+    'Relative Clauses': { title: 'Advanced Clauses (Who/Whom)', url: 'advanced.html', reason: 'Boost your lowest skill area.' },
+    'Reflexive & Demonstrative': { title: 'Sentence Correction Practice', url: 'sentence-correction.html', reason: 'Eliminate common reflexive errors.' },
+    'Possessive Pronouns': { title: 'Possessive Pronoun Lab', url: 'possessive-pronouns.html', reason: 'Sharpen ownership rules.' },
+    'Personal Pronouns': { title: 'Real-Life Conversations', url: 'conversations.html', reason: 'Apply strong basics in dialogue.' },
+  };
+  const recGrid = document.getElementById('recGrid');
+  if (recGrid) {
+    const sorted = [...skills].sort((a, b) => a.pct - b.pct).slice(0, 3);
+    recGrid.innerHTML = sorted.map((s, idx) => {
+      const rec = recMap[s.name];
+      const priority = idx === 0 ? '🔥 Top Priority' : s.pct < 85 ? '⚡ Recommended' : '✨ Next Step';
+      return `
+        <article class="p-card">
+          <div class="p-card-top">
+            <span class="pill">${priority}</span>
+            <span class="option-tag">${s.pct}% Score</span>
+          </div>
+          <h3>${rec.title}</h3>
+          <p class="p-card-def">${rec.reason} (${s.name})</p>
+          <a href="${rec.url}" class="p-card-btn">Start Recommended Lesson →</a>
+        </article>`;
+    }).join('');
+  }
+
   render();
 });
