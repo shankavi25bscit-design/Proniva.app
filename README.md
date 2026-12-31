@@ -35,3 +35,4 @@ Then open [http://localhost:3000](http://localhost:3000) in your browser.
 21. **Prompt 21**: Add pronunciation audio and example sentences to improve users' grammar and communication skills, run the application and push and commit into GitHub.
 22. **Prompt 22**: Develop a personalized recommendation feature that suggests lessons based on user quiz scores and learning performance, run the application and push and commit into GitHub.
 23. **Prompt 23**: Create a final assessment covering all pronoun types with automatic scoring and performance report, run the application and push and commit into GitHub.
+24. **Prompt 24**: Integrate a SQLite database (`node:sqlite`) to store user accounts, learning progress, quiz scores, bookmarks, and achievements, run the application and push and commit into GitHub.
