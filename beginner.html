@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beginner Learning Mode — Proniva</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/main.css" />
+  <link rel="stylesheet" href="styles/pronouns.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand" aria-label="Proniva Home">
+        <span class="brand-icon" aria-hidden="true">P</span>
+        <span class="brand-name">Proniva</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="pronouns.html" class="nav-link">Pronouns</a>
+        <a href="beginner.html" class="nav-link active">Beginner</a>
+        <a href="conversations.html" class="nav-link">Conversations</a>
+      </nav>
+      <a href="pronouns.html" class="btn btn-outline">← All Modules</a>
+    </div>
+  </header>
+
+  <main class="pronoun-main">
+    <section class="container">
+      <span class="badge"><span class="badge-dot"></span> Start Here • Beginner Mode</span>
+      <h1>Easy <span class="gradient-text">Beginner Mode</span></h1>
+      <p class="hero-subtitle" style="margin-bottom: 2rem;">
+        Simple, jargon-free grammar explanations with everyday examples. Tap a lesson step below to learn at your own pace.
+      </p>
+
+      <div class="pronoun-cards-grid" id="beginnerGrid" style="grid-template-columns: repeat(2, minmax(0, 1fr));"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>© 2026 Proniva.app — Beginner Learning Mode</p>
+      <a href="index.html">Back to Home ↑</a>
+    </div>
+  </footer>
+
+  <script src="scripts/beginner.js"></script>
+</body>
+</html>
