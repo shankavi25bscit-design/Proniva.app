@@ -72,4 +72,40 @@ document.addEventListener('DOMContentLoaded', () => {
       showToast('Daily Lesson Preview: Practice "Ar-tic-u-late" (/ɑːrˈtɪk.jə.leɪt/).');
     });
   }
+
+  // Sync auth state in navbar
+  const signInLink = document.getElementById('signInLink');
+  const registerLink = document.getElementById('registerLink');
+  const userBadge = document.getElementById('userBadge');
+  const logoutBtn = document.getElementById('logoutBtn');
+
+  async function syncAuthState() {
+    try {
+      const res = await fetch('/api/me');
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data.user) {
+        signInLink?.classList.add('hidden');
+        registerLink?.classList.add('hidden');
+        if (userBadge) {
+          userBadge.textContent = `Hi, ${data.user.fullName}`;
+          userBadge.classList.remove('hidden');
+        }
+        logoutBtn?.classList.remove('hidden');
+      }
+    } catch {
+      // Ignore network errors on initial check
+    }
+  }
+
+  logoutBtn?.addEventListener('click', async () => {
+    await fetch('/api/logout', { method: 'POST' });
+    signInLink?.classList.remove('hidden');
+    registerLink?.classList.remove('hidden');
+    userBadge?.classList.add('hidden');
+    logoutBtn?.classList.add('hidden');
+    showToast('Signed out of Proniva.');
+  });
+
+  syncAuthState();
 });

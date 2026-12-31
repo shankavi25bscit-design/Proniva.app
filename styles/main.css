@@ -108,6 +108,20 @@ a {
   gap: 0.75rem;
 }
 
+.user-pill {
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(20, 184, 166, 0.16);
+  border: 1px solid rgba(20, 184, 166, 0.35);
+  color: #5eead4;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.hidden {
+  display: none !important;
+}
+
 .nav-toggle {
   display: none;
   flex-direction: column;

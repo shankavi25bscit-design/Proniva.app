@@ -1,22 +1,27 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const tabs = document.querySelectorAll('.auth-tab');
+  const loginTab = document.getElementById('loginTab');
+  const registerTab = document.getElementById('registerTab');
   const loginForm = document.getElementById('loginForm');
   const registerForm = document.getElementById('registerForm');
   const formBanner = document.getElementById('formBanner');
 
-  const regName = document.getElementById('regName');
-  const regEmail = document.getElementById('regEmail');
   const regPassword = document.getElementById('regPassword');
   const regConfirm = document.getElementById('regConfirm');
   const strengthBar = document.getElementById('strengthBar');
   const strengthLabel = document.getElementById('strengthLabel');
 
-  const loginEmail = document.getElementById('loginEmail');
-  const loginPassword = document.getElementById('loginPassword');
+  function setMode(mode) {
+    const isLogin = mode === 'login';
+    loginTab.classList.toggle('active', isLogin);
+    registerTab.classList.toggle('active', !isLogin);
+    loginTab.setAttribute('aria-selected', String(isLogin));
+    registerTab.setAttribute('aria-selected', String(!isLogin));
+    loginForm.classList.toggle('hidden', !isLogin);
+    registerForm.classList.toggle('hidden', isLogin);
+    clearBanner();
+  }
 
-  const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-  function setBanner(type, message) {
+  function showBanner(type, message) {
     formBanner.className = `form-banner ${type}`;
     formBanner.textContent = message;
   }
@@ -26,87 +31,74 @@ document.addEventListener('DOMContentLoaded', () => {
     formBanner.textContent = '';
   }
 
-  function setFieldError(input, errorId, message) {
-    const errorEl = document.getElementById(errorId);
-    if (message) {
-      input.classList.add('invalid');
-      errorEl.textContent = message;
-      return false;
-    }
-    input.classList.remove('invalid');
-    errorEl.textContent = '';
-    return true;
+  function setFieldError(inputId, errorId, message) {
+    const input = document.getElementById(inputId);
+    const err = document.getElementById(errorId);
+    if (input) input.classList.toggle('invalid', Boolean(message));
+    if (err) err.textContent = message || '';
   }
 
-  function evaluatePasswordStrength(password) {
+  function isValidEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim());
+  }
+
+  function evaluateStrength(pw) {
     let score = 0;
-    if (password.length >= 8) score += 1;
-    if (/[A-Z]/.test(password) && /[a-z]/.test(password)) score += 1;
-    if (/\d/.test(password)) score += 1;
-    if (/[^A-Za-z0-9]/.test(password)) score += 1;
-
-    const levels = [
-      { width: '0%', color: 'transparent', text: 'Enter a password' },
-      { width: '25%', color: '#f43f5e', text: 'Weak (use 8+ chars, upper, lower & number)' },
-      { width: '50%', color: '#f59e0b', text: 'Fair (add a number or symbol)' },
-      { width: '75%', color: '#14b8a6', text: 'Good' },
-      { width: '100%', color: '#22c55e', text: 'Strong' },
-    ];
-
-    const level = password.length === 0 ? levels[0] : levels[score] || levels[1];
-    strengthBar.style.width = level.width;
-    strengthBar.style.background = level.color;
-    strengthLabel.textContent = `Password strength: ${level.text}`;
+    if (pw.length >= 8) score += 1;
+    if (/[A-Z]/.test(pw)) score += 1;
+    if (/[a-z]/.test(pw)) score += 1;
+    if (/[0-9]/.test(pw)) score += 1;
+    if (/[^A-Za-z0-9]/.test(pw)) score += 1;
     return score;
   }
 
-  // Tab switching
-  tabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const isLogin = tab.dataset.mode === 'login';
-      tabs.forEach((t) => {
-        t.classList.toggle('active', t === tab);
-        t.setAttribute('aria-selected', String(t === tab));
-      });
-      loginForm.classList.toggle('hidden', !isLogin);
-      registerForm.classList.toggle('hidden', isLogin);
-      clearBanner();
-    });
-  });
-
-  // Open register tab directly when URL has #register
-  if (window.location.hash === '#register') {
-    document.getElementById('registerTab').click();
+  // Support ?mode=register in URL
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('mode') === 'register') {
+    setMode('register');
   }
 
-  // Password visibility toggles
+  loginTab.addEventListener('click', () => setMode('login'));
+  registerTab.addEventListener('click', () => setMode('register'));
+
+  // Show/hide password toggles
   document.querySelectorAll('.toggle-pw').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const input = document.getElementById(btn.dataset.target);
-      const isHidden = input.type === 'password';
-      input.type = isHidden ? 'text' : 'password';
-      btn.textContent = isHidden ? 'Hide' : 'Show';
+      const target = document.getElementById(btn.dataset.target);
+      if (!target) return;
+      const isPassword = target.type === 'password';
+      target.type = isPassword ? 'text' : 'password';
+      btn.textContent = isPassword ? 'Hide' : 'Show';
+      btn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
     });
   });
 
-  // Live password strength & confirm validation
+  // Live password strength meter
   regPassword.addEventListener('input', () => {
-    evaluatePasswordStrength(regPassword.value);
-    if (regConfirm.value) {
-      setFieldError(
-        regConfirm,
-        'regConfirmError',
-        regConfirm.value === regPassword.value ? '' : 'Passwords do not match.'
-      );
-    }
+    const pw = regPassword.value;
+    const score = evaluateStrength(pw);
+    const widths = ['0%', '25%', '50%', '75%', '90%', '100%'];
+    const colors = ['transparent', '#f43f5e', '#f59e0b', '#eab308', '#14b8a6', '#10b981'];
+    const labels = [
+      'Use 8+ chars, uppercase, lowercase & a number',
+      'Weak — add uppercase, lowercase & numbers',
+      'Fair — keep adding character variety',
+      'Good — almost strong',
+      'Strong password',
+      'Very strong password',
+    ];
+
+    strengthBar.style.width = widths[score];
+    strengthBar.style.background = colors[score];
+    strengthLabel.textContent = labels[score];
   });
 
   regConfirm.addEventListener('input', () => {
-    setFieldError(
-      regConfirm,
-      'regConfirmError',
-      regConfirm.value === regPassword.value ? '' : 'Passwords do not match.'
-    );
+    if (regConfirm.value && regConfirm.value !== regPassword.value) {
+      setFieldError('regConfirm', 'regConfirmError', 'Passwords do not match.');
+    } else {
+      setFieldError('regConfirm', 'regConfirmError', '');
+    }
   });
 
   // Login submit
@@ -114,94 +106,109 @@ document.addEventListener('DOMContentLoaded', () => {
     e.preventDefault();
     clearBanner();
 
-    const emailOk = setFieldError(
-      loginEmail,
-      'loginEmailError',
-      EMAIL_REGEX.test(loginEmail.value.trim()) ? '' : 'Please enter a valid email address.'
-    );
-    const pwOk = setFieldError(
-      loginPassword,
-      'loginPasswordError',
-      loginPassword.value.length >= 1 ? '' : 'Password is required.'
-    );
+    const email = document.getElementById('loginEmail').value;
+    const password = document.getElementById('loginPassword').value;
+    let hasError = false;
 
-    if (!emailOk || !pwOk) return;
+    if (!isValidEmail(email)) {
+      setFieldError('loginEmail', 'loginEmailError', 'Please enter a valid email address.');
+      hasError = true;
+    } else {
+      setFieldError('loginEmail', 'loginEmailError', '');
+    }
+
+    if (!password) {
+      setFieldError('loginPassword', 'loginPasswordError', 'Password is required.');
+      hasError = true;
+    } else {
+      setFieldError('loginPassword', 'loginPasswordError', '');
+    }
+
+    if (hasError) return;
 
     try {
-      const res = await fetch('/api/auth/login', {
+      const res = await fetch('/api/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          email: loginEmail.value.trim(),
-          password: loginPassword.value,
-        }),
+        body: JSON.stringify({ email, password }),
       });
       const data = await res.json();
+
       if (!res.ok) {
-        setBanner('error', data.error || 'Unable to sign in.');
+        showBanner('error', data.error || 'Unable to sign in.');
         return;
       }
-      setBanner('success', `Welcome back, ${data.user.name}! Redirecting to Proniva...`);
+
+      showBanner('success', `Welcome back, ${data.user.fullName}! Redirecting...`);
       setTimeout(() => {
         window.location.href = 'index.html';
-      }, 1200);
+      }, 900);
     } catch {
-      setBanner('error', 'Network error. Please ensure the server is running.');
+      showBanner('error', 'Network error. Please try again.');
     }
   });
 
-  // Registration submit
+  // Register submit
   registerForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     clearBanner();
 
-    const nameVal = regName.value.trim();
-    const emailVal = regEmail.value.trim();
-    const pwVal = regPassword.value;
-    const confirmVal = regConfirm.value;
+    const fullName = document.getElementById('regName').value;
+    const email = document.getElementById('regEmail').value;
+    const password = regPassword.value;
+    const confirmPassword = regConfirm.value;
+    let hasError = false;
 
-    const nameOk = setFieldError(
-      regName,
-      'regNameError',
-      nameVal.length >= 2 ? '' : 'Please enter your full name (at least 2 characters).'
-    );
-    const emailOk = setFieldError(
-      regEmail,
-      'regEmailError',
-      EMAIL_REGEX.test(emailVal) ? '' : 'Please enter a valid email address.'
-    );
-    const pwStrong =
-      pwVal.length >= 8 && /[A-Z]/.test(pwVal) && /[a-z]/.test(pwVal) && /\d/.test(pwVal);
-    const pwOk = setFieldError(
-      regPassword,
-      'regPasswordError',
-      pwStrong ? '' : 'Use 8+ characters with uppercase, lowercase, and a number.'
-    );
-    const confirmOk = setFieldError(
-      regConfirm,
-      'regConfirmError',
-      confirmVal === pwVal ? '' : 'Passwords do not match.'
-    );
+    if (fullName.trim().length < 2) {
+      setFieldError('regName', 'regNameError', 'Full name must be at least 2 characters.');
+      hasError = true;
+    } else {
+      setFieldError('regName', 'regNameError', '');
+    }
 
-    if (!nameOk || !emailOk || !pwOk || !confirmOk) return;
+    if (!isValidEmail(email)) {
+      setFieldError('regEmail', 'regEmailError', 'Please enter a valid email address.');
+      hasError = true;
+    } else {
+      setFieldError('regEmail', 'regEmailError', '');
+    }
+
+    if (password.length < 8 || !/[A-Z]/.test(password) || !/[a-z]/.test(password) || !/[0-9]/.test(password)) {
+      setFieldError('regPassword', 'regPasswordError', 'Use 8+ chars with uppercase, lowercase, and a number.');
+      hasError = true;
+    } else {
+      setFieldError('regPassword', 'regPasswordError', '');
+    }
+
+    if (password !== confirmPassword) {
+      setFieldError('regConfirm', 'regConfirmError', 'Passwords do not match.');
+      hasError = true;
+    } else {
+      setFieldError('regConfirm', 'regConfirmError', '');
+    }
+
+    if (hasError) return;
 
     try {
-      const res = await fetch('/api/auth/register', {
+      const res = await fetch('/api/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: nameVal, email: emailVal, password: pwVal }),
+        body: JSON.stringify({ fullName, email, password, confirmPassword }),
       });
       const data = await res.json();
+
       if (!res.ok) {
-        setBanner('error', data.error || 'Registration failed.');
+        if (data.fields?.email) setFieldError('regEmail', 'regEmailError', data.fields.email);
+        showBanner('error', data.error || 'Registration failed.');
         return;
       }
-      setBanner('success', `Account created for ${data.user.name}! Redirecting to Proniva...`);
+
+      showBanner('success', `Account created for ${data.user.fullName}! Redirecting...`);
       setTimeout(() => {
         window.location.href = 'index.html';
-      }, 1200);
+      }, 900);
     } catch {
-      setBanner('error', 'Network error. Please ensure the server is running.');
+      showBanner('error', 'Network error. Please try again.');
     }
   });
 });

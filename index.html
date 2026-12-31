@@ -25,9 +25,12 @@
         <a href="#get-started" class="nav-link">Get Started</a>
       </nav>
 
-      <div class="nav-actions">
-        <a href="auth.html" class="btn btn-ghost">Sign In</a>
-        <a href="auth.html#register" class="btn btn-primary">Get Started</a>
+      <div class="nav-actions" id="navActions">
+        <button class="btn btn-ghost" id="demoBtn" type="button">Quick Tour</button>
+        <a href="auth.html" class="btn btn-outline" id="signInLink">Sign In</a>
+        <a href="auth.html?mode=register" class="btn btn-primary" id="registerLink">Get Started</a>
+        <span class="user-pill hidden" id="userBadge"></span>
+        <button class="btn btn-outline hidden" id="logoutBtn" type="button">Sign Out</button>
         <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
           <span></span>
           <span></span>
