@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Search Proniva — Lessons, Examples &amp; Practice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/main.css" />
+  <link rel="stylesheet" href="styles/pronouns.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand" aria-label="Proniva Home">
+        <span class="brand-icon" aria-hidden="true">P</span>
+        <span class="brand-name">Proniva</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="pronouns.html" class="nav-link">Pronouns</a>
+        <a href="quiz.html" class="nav-link">Quiz</a>
+        <a href="search.html" class="nav-link active">Search</a>
+      </nav>
+      <a href="pronouns.html" class="btn btn-outline">← Study Guide</a>
+    </div>
+  </header>
+
+  <main class="pronoun-main">
+    <section class="container">
+      <span class="badge"><span class="badge-dot"></span> Instant Finder</span>
+      <h1>Search <span class="gradient-text">Proniva</span></h1>
+      <p class="hero-subtitle" style="margin-bottom: 1.5rem;">
+        Find pronoun categories, grammar lessons, real-life examples, and practice questions in seconds.
+      </p>
+
+      <div style="margin-bottom: 1.25rem;">
+        <input type="search" id="searchInput" placeholder="Search e.g. 'reflexive', 'whom', 'mine', 'workplace', 'quiz'..."
+          style="width:100%; padding:0.9rem 1.15rem; border-radius:14px; border:1px solid var(--border); background:var(--bg-elevated); color:var(--text); font-size:1rem; outline:none;" />
+      </div>
+
+      <div class="filter-tabs" id="searchTabs" role="tablist">
+        <button class="filter-tab active" data-kind="all" type="button">All</button>
+        <button class="filter-tab" data-kind="category" type="button">Categories</button>
+        <button class="filter-tab" data-kind="lesson" type="button">Lessons</button>
+        <button class="filter-tab" data-kind="example" type="button">Examples</button>
+        <button class="filter-tab" data-kind="question" type="button">Practice Questions</button>
+      </div>
+
+      <p id="searchCount" style="color: var(--text-muted); margin-bottom: 1rem;"></p>
+      <div class="pronoun-cards-grid" id="searchResults"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>© 2026 Proniva.app — Search &amp; Discovery</p>
+      <a href="index.html">Back to Home ↑</a>
+    </div>
+  </footer>
+
+  <script src="scripts/search.js"></script>
+</body>
+</html>
