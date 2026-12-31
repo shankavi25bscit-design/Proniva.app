@@ -3,8 +3,6 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const {
-  readUsers,
-  writeUsers,
   hashPassword,
   verifyPassword,
   signSession,
@@ -12,6 +10,7 @@ const {
   validateRegistration,
   validateLogin,
 } = require('./lib/auth');
+const db = require('./lib/db');
 
 const PORT = process.env.PORT || 3000;
 const ROOT_DIR = __dirname;
@@ -91,23 +90,20 @@ async function handleApi(req, res, urlPath) {
       return sendJson(res, 400, { error: 'Please fix the highlighted fields.', fields: check.errors });
     }
 
-    const users = readUsers();
-    if (users.some((u) => u.email === check.normalizedEmail)) {
+    if (db.findUserByEmail(check.normalizedEmail)) {
       return sendJson(res, 409, {
         error: 'An account with this email already exists.',
         fields: { email: 'This email is already registered.' },
       });
     }
 
-    const newUser = {
+    const newUser = db.createUser({
       id: crypto.randomUUID(),
       fullName: check.trimmedName,
       email: check.normalizedEmail,
       passwordHash: hashPassword(body.password),
       createdAt: new Date().toISOString(),
-    };
-    users.push(newUser);
-    writeUsers(users);
+    });
 
     const token = signSession({ id: newUser.id, email: newUser.email, fullName: newUser.fullName });
     return sendJson(
@@ -136,8 +132,7 @@ async function handleApi(req, res, urlPath) {
       return sendJson(res, 400, { error: 'Please enter valid credentials.', fields: check.errors });
     }
 
-    const users = readUsers();
-    const user = users.find((u) => u.email === check.normalizedEmail);
+    const user = db.findUserByEmail(check.normalizedEmail);
     if (!user || !verifyPassword(body.password, user.passwordHash)) {
       return sendJson(res, 401, { error: 'Invalid email or password.' });
     }
@@ -176,6 +171,66 @@ async function handleApi(req, res, urlPath) {
     return sendJson(res, 200, {
       user: { id: session.id, fullName: session.fullName, email: session.email },
     });
+  }
+
+  const cookies = parseCookies(req);
+  const session = verifySession(cookies[SESSION_COOKIE]);
+  const userId = session ? session.id : 'guest';
+
+  if (urlPath === '/api/progress') {
+    if (req.method === 'GET') {
+      return sendJson(res, 200, { progress: db.getProgress(userId) });
+    }
+    if (req.method === 'POST') {
+      const body = await readJsonBody(req);
+      if (!body.lessonId) return sendJson(res, 400, { error: 'lessonId required' });
+      db.setProgress(userId, String(body.lessonId), Boolean(body.completed));
+      return sendJson(res, 200, { progress: db.getProgress(userId) });
+    }
+  }
+
+  if (urlPath === '/api/scores') {
+    if (req.method === 'GET') {
+      return sendJson(res, 200, { scores: db.getScores(userId) });
+    }
+    if (req.method === 'POST') {
+      const body = await readJsonBody(req);
+      const saved = db.addScore(userId, String(body.quizName || 'Quiz'), Number(body.score || 0), Number(body.total || 1));
+      return sendJson(res, 201, { score: saved });
+    }
+  }
+
+  if (urlPath === '/api/bookmarks') {
+    if (req.method === 'GET') {
+      return sendJson(res, 200, { bookmarks: db.getBookmarks(userId) });
+    }
+    if (req.method === 'POST') {
+      const body = await readJsonBody(req);
+      const item = db.addBookmark(userId, {
+        id: body.id || `b_${Date.now()}`,
+        title: String(body.title || ''),
+        url: String(body.url || 'pronouns.html'),
+        tag: String(body.tag || 'important'),
+        note: String(body.note || ''),
+      });
+      return sendJson(res, 201, { bookmark: item });
+    }
+    if (req.method === 'DELETE') {
+      const body = await readJsonBody(req);
+      db.deleteBookmark(userId, String(body.id || ''));
+      return sendJson(res, 200, { ok: true });
+    }
+  }
+
+  if (urlPath === '/api/achievements') {
+    if (req.method === 'GET') {
+      return sendJson(res, 200, { achievements: db.getAchievements(userId) });
+    }
+    if (req.method === 'POST') {
+      const body = await readJsonBody(req);
+      if (body.badgeId) db.unlockAchievement(userId, String(body.badgeId));
+      return sendJson(res, 200, { achievements: db.getAchievements(userId) });
+    }
   }
 
   return sendJson(res, 404, { error: 'API route not found.' });
