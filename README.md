@@ -16,3 +16,4 @@ Then open [http://localhost:3000](http://localhost:3000) in your browser.
 2. **Prompt 2**: Develop a secure login and registration page with user-friendly forms and validation, run the application and push into GitHub.
 3. **Prompt 3**: Create a pronoun learning module with simple explanation, definition and real-life examples, run the application and push into GitHub.
 4. **Prompt 4**: Design separate learning cards for personal, possessive, reflexive, demonstrative, and relative pronouns, run the application and push into GitHub.
+5. **Prompt 5**: Add personal pronoun lessons with subject and object pronouns, examples and practice questions, run the application and push and commit to GitHub.
