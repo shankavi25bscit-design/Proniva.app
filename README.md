@@ -25,3 +25,4 @@ Then open [http://localhost:3000](http://localhost:3000) in your browser.
 11. **Prompt 11**: Add real-life conversation practice for school, home, workplace, and social situations, run the application and push and commit into GitHub.
 12. **Prompt 12**: Develop a beginner learning mode with simple grammar explanation and easy-to-understand examples, run the application and push and commit into GitHub.
 13. **Prompt 13**: Create an advanced learning mode with complex sentences, challenging exercises, and grammar activities, run the application and push and commit into GitHub.
+14. **Prompt 14**: Design a personalized dashboard showing completed lessons, quiz scores, achievements and learning progress, run the application and push and commit into GitHub.
