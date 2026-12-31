@@ -31,3 +31,4 @@ Then open [http://localhost:3000](http://localhost:3000) in your browser.
 17. **Prompt 17**: Create a bookmark feature allowing users to save important lessons and revisit difficult topics, run the application and push and commit into GitHub.
 18. **Prompt 18**: Add a search feature to find pronoun categories, grammar lessons, examples and practice questions, run the application and push and commit into GitHub.
 19. **Prompt 19**: Make the Proniva application fully responsive and compatible with mobile, tablet, and desktop devices, run the application and push and commit into GitHub.
+20. **Prompt 20**: Implement accessibility features including readable fonts, keyboard navigation, clear colors and screen reader support, run the application and push and commit into GitHub.
