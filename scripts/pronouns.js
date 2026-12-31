@@ -82,7 +82,16 @@ const QUIZ_ITEMS = [
   },
 ];
 
+const CARD_TYPES = [
+  { id: 'personal', icon: '👤', badge: 'Card 1' },
+  { id: 'possessive', icon: '🏷️', badge: 'Card 2' },
+  { id: 'reflexive', icon: '🪞', badge: 'Card 3' },
+  { id: 'demonstrative', icon: '👉', badge: 'Card 4' },
+  { id: 'relative', icon: '🔗', badge: 'Card 5' },
+];
+
 document.addEventListener('DOMContentLoaded', () => {
+  const cardsGridEl = document.getElementById('pronounCardsGrid');
   const tabsEl = document.getElementById('pronounTabs');
   const detailEl = document.getElementById('pronounDetail');
   const quizSentenceEl = document.getElementById('quizSentence');
@@ -165,4 +174,32 @@ document.addEventListener('DOMContentLoaded', () => {
 
   renderType(0);
   renderQuiz();
+
+  if (cardsGridEl) {
+    CARD_TYPES.forEach((meta) => {
+      const idx = PRONOUN_TYPES.findIndex((t) => t.id === meta.id);
+      if (idx === -1) return;
+      const item = PRONOUN_TYPES[idx];
+      const card = document.createElement('article');
+      card.className = 'p-card';
+      card.innerHTML = `
+        <div class="p-card-top">
+          <span class="p-card-icon" aria-hidden="true">${meta.icon}</span>
+          <span class="option-tag">${meta.badge}</span>
+        </div>
+        <h3>${item.name}</h3>
+        <p class="p-card-def">${item.definition}</p>
+        <div class="word-chips">
+          ${item.words.slice(0, 5).map((w) => `<span class="word-chip">${w}</span>`).join('')}
+        </div>
+        <div class="p-card-example">${item.examples[0].sentence}</div>
+        <button type="button" class="p-card-btn">Explore ${item.name.replace(' Pronouns', '')} →</button>
+      `;
+      card.querySelector('.p-card-btn').addEventListener('click', () => {
+        renderType(idx);
+        detailEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+      cardsGridEl.appendChild(card);
+    });
+  }
 });
