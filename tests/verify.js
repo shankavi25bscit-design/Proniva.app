@@ -34,6 +34,15 @@ async function run() {
   const meData = await meRes.json();
   assert.equal(meData.user.email, email);
 
+  // Verify any email can log in directly without prior registration
+  const anyEmail = `any_${Date.now()}@example.com`;
+  const anyLoginRes = await fetch(`${BASE}/api/login`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: anyEmail, password: 'anypassword' }),
+  });
+  assert.equal(anyLoginRes.status, 200, 'Any valid email should be able to log in');
+
   // 3. Verify SQLite progress, scores, bookmarks, achievements
   const progRes = await fetch(`${BASE}/api/progress`, {
     method: 'POST',
