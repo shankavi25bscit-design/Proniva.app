@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Pronoun Practice — Proniva</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/main.css" />
+  <link rel="stylesheet" href="styles/pronouns.css" />
+  <style>
+    .goal-item { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; background: rgba(11, 15, 25, 0.6); border: 1px solid var(--border); border-radius: 10px; cursor: pointer; }
+    .goal-item input { accent-color: var(--primary); width: 18px; height: 18px; }
+    .goal-item.done span { text-decoration: line-through; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand" aria-label="Proniva Home">
+        <span class="brand-icon" aria-hidden="true">P</span>
+        <span class="brand-name">Proniva</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="pronouns.html" class="nav-link">Pronouns</a>
+        <a href="quiz.html" class="nav-link">Quiz</a>
+        <a href="daily-practice.html" class="nav-link active">Daily</a>
+      </nav>
+      <a href="pronouns.html" class="btn btn-outline">← Study Guide</a>
+    </div>
+  </header>
+
+  <main class="pronoun-main">
+    <section class="container">
+      <span class="badge"><span class="badge-dot"></span> Daily Routine</span>
+      <h1>Daily <span class="gradient-text">Pronoun Practice</span></h1>
+      <p class="hero-subtitle" style="margin-bottom: 1.5rem;">
+        Build consistency with today's learning goals, a quick daily challenge, and fresh pronoun questions.
+      </p>
+
+      <div class="definition-grid" style="margin-top: 0;">
+        <!-- Learning Goals -->
+        <article class="def-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+            <span class="option-tag">Today's Goals</span>
+            <span class="pill" id="goalsCount">0 / 3 Done</span>
+          </div>
+          <div class="progress-bar" style="margin-bottom: 1rem;">
+            <div class="progress-fill" id="goalsBar" style="width: 0%"></div>
+          </div>
+          <div class="examples-list" id="goalsList"></div>
+        </article>
+
+        <!-- Daily Challenge -->
+        <article class="def-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+            <span class="option-tag">Daily Challenge</span>
+            <span class="streak" id="xpBadge">⚡ +50 XP</span>
+          </div>
+          <h2>Spot &amp; Fix Today's Mistake</h2>
+          <p id="challengePrompt" style="margin-bottom: 0.9rem;">
+            "Everyone brought their own laptop, and each student shared _____ screen."
+          </p>
+          <div class="quiz-options" id="challengeOpts"></div>
+          <p class="quiz-feedback" id="challengeFeedback" aria-live="polite" style="margin-top:0.75rem;"></p>
+        </article>
+      </div>
+
+      <!-- New Daily Questions -->
+      <div class="practice-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+          <span class="section-eyebrow" id="dpCounter">Daily Question 1 of 5</span>
+          <span class="pill" id="dpScore">Score: 0 / 5</span>
+        </div>
+        <p class="quiz-sentence" id="dpPrompt"></p>
+        <div class="quiz-options" id="dpOptions"></div>
+        <p class="quiz-feedback" id="dpFeedback" aria-live="polite"></p>
+        <div style="display:flex; gap:0.75rem;">
+          <button class="btn btn-primary" id="dpNextBtn" type="button">Next Question →</button>
+          <button class="btn btn-outline" id="dpResetBtn" type="button">Restart</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>© 2026 Proniva.app — Daily Pronoun Practice</p>
+      <a href="index.html">Back to Home ↑</a>
+    </div>
+  </footer>
+
+  <script src="scripts/daily-practice.js"></script>
+</body>
+</html>
