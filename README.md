@@ -23,3 +23,4 @@ Then open [http://localhost:3000](http://localhost:3000) in your browser.
 9. **Prompt 9**: Develop sentence correction exercises where users identify and correct pronoun grammar mistakes, run the application and push and commit into GitHub.
 10. **Prompt 10**: Create a daily pronoun practice section with new questions, learning goals and daily challenges, run the application and push and commit into GitHub.
 11. **Prompt 11**: Add real-life conversation practice for school, home, workplace, and social situations, run the application and push and commit into GitHub.
+12. **Prompt 12**: Develop a beginner learning mode with simple grammar explanation and easy-to-understand examples, run the application and push and commit into GitHub.
