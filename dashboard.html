@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learning Dashboard — Proniva</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/main.css" />
+  <link rel="stylesheet" href="styles/pronouns.css" />
+  <style>
+    .dash-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 1.5rem 0 2rem; }
+    .dash-stat { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.25rem; }
+    .dash-stat strong { display: block; font-size: 1.65rem; color: #a5b4fc; }
+    .dash-stat span { font-size: 0.85rem; color: var(--text-muted); }
+    .ach-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .ach-card { padding: 1rem; border-radius: 12px; border: 1px solid var(--border); background: rgba(11, 15, 25, 0.6); }
+    .ach-card.unlocked { border-color: #14b8a6; background: rgba(20, 184, 166, 0.12); }
+    @media (max-width: 820px) { .dash-stats, .ach-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 520px) { .dash-stats, .ach-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand" aria-label="Proniva Home">
+        <span class="brand-icon" aria-hidden="true">P</span>
+        <span class="brand-name">Proniva</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="pronouns.html" class="nav-link">Pronouns</a>
+        <a href="quiz.html" class="nav-link">Quiz</a>
+        <a href="dashboard.html" class="nav-link active">Dashboard</a>
+      </nav>
+      <a href="auth.html" class="btn btn-outline">Account</a>
+    </div>
+  </header>
+
+  <main class="pronoun-main">
+    <section class="container">
+      <span class="badge"><span class="badge-dot"></span> Personal Progress</span>
+      <h1 id="dashGreeting">Welcome back, <span class="gradient-text">Learner</span></h1>
+      <p class="hero-subtitle">Track your completed lessons, quiz scores, and unlocked achievements.</p>
+
+      <div class="dash-stats">
+        <div class="dash-stat"><strong id="statLessons">0 / 6</strong><span>Lessons Completed</span></div>
+        <div class="dash-stat"><strong id="statAvg">0%</strong><span>Avg Quiz Score</span></div>
+        <div class="dash-stat"><strong id="statAch">0 / 3</strong><span>Achievements</span></div>
+        <div class="dash-stat"><strong id="statProgress">0%</strong><span>Overall Progress</span></div>
+      </div>
+
+      <div class="definition-grid" style="margin-top: 0;">
+        <article class="def-card">
+          <span class="option-tag">Completed Lessons</span>
+          <h2>Your Learning Path</h2>
+          <div class="progress-bar" style="margin: 0.75rem 0 1rem;">
+            <div class="progress-fill" id="dashBar" style="width: 0%"></div>
+          </div>
+          <div class="examples-list" id="lessonsList"></div>
+        </article>
+
+        <article class="def-card">
+          <span class="option-tag">Quiz Scores</span>
+          <h2>Recent Assessments</h2>
+          <div class="examples-list" id="scoresList" style="margin-top: 0.85rem;"></div>
+        </article>
+      </div>
+
+      <div class="pronoun-detail">
+        <span class="section-eyebrow">Achievements</span>
+        <h2>Milestones &amp; Badges</h2>
+        <div class="ach-grid" id="achGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>© 2026 Proniva.app — Personalized Learning Dashboard</p>
+      <a href="index.html">Back to Home ↑</a>
+    </div>
+  </footer>
+
+  <script src="scripts/dashboard.js"></script>
+</body>
+</html>

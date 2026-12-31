@@ -1,0 +1,96 @@
+const LESSONS = [
+  { id: 'l1', name: 'Pronoun Foundations', url: 'pronouns.html' },
+  { id: 'l2', name: 'Personal Pronouns', url: 'personal-pronouns.html' },
+  { id: 'l3', name: 'Possessive Pronouns', url: 'possessive-pronouns.html' },
+  { id: 'l4', name: 'Beginner Mode', url: 'beginner.html' },
+  { id: 'l5', name: 'Advanced Mode', url: 'advanced.html' },
+  { id: 'l6', name: 'Real-Life Conversations', url: 'conversations.html' },
+];
+
+const QUIZ_HISTORY = [
+  { title: 'Pronoun Mastery Quiz', score: '7 / 8', pct: 88 },
+  { title: 'Fill in the Blanks', score: '7 / 8', pct: 88 },
+  { title: 'Sentence Correction', score: '6 / 7', pct: 86 },
+];
+
+document.addEventListener('DOMContentLoaded', async () => {
+  const greetingEl = document.getElementById('dashGreeting');
+  const lessonsList = document.getElementById('lessonsList');
+  const scoresList = document.getElementById('scoresList');
+  const achGrid = document.getElementById('achGrid');
+
+  try {
+    const res = await fetch('/api/me');
+    if (res.ok) {
+      const data = await res.json();
+      if (data.user?.fullName) {
+        greetingEl.innerHTML = `Welcome back, <span class="gradient-text">${data.user.fullName}</span>`;
+      }
+    }
+  } catch { /* fallback to default greeting */ }
+
+  const key = 'proniva_completed_lessons';
+  let completed = JSON.parse(localStorage.getItem(key) || '{"l1":true,"l2":true}');
+
+  function render() {
+    lessonsList.innerHTML = '';
+    let doneCount = 0;
+
+    LESSONS.forEach((l) => {
+      const isDone = Boolean(completed[l.id]);
+      if (isDone) doneCount += 1;
+      const row = document.createElement('div');
+      row.className = 'example-item';
+      row.style.cssText = 'display:flex; justify-content:space-between; align-items:center; gap:0.75rem;';
+      row.innerHTML = `
+        <label style="display:flex; align-items:center; gap:0.6rem; cursor:pointer;">
+          <input type="checkbox" ${isDone ? 'checked' : ''} style="accent-color:var(--primary); width:17px; height:17px;" />
+          <span>${l.name}</span>
+        </label>
+        <a href="${l.url}" style="color:#a5b4fc; font-size:0.85rem; font-weight:600;">Open →</a>
+      `;
+      row.querySelector('input').addEventListener('change', (e) => {
+        completed[l.id] = e.target.checked;
+        localStorage.setItem(key, JSON.stringify(completed));
+        render();
+      });
+      lessonsList.appendChild(row);
+    });
+
+    const pct = Math.round((doneCount / LESSONS.length) * 100);
+    const avg = Math.round(QUIZ_HISTORY.reduce((s, q) => s + q.pct, 0) / QUIZ_HISTORY.length);
+
+    const achievements = [
+      { title: 'First Steps', desc: 'Complete 2+ lessons', unlocked: doneCount >= 2 },
+      { title: 'Quiz Whiz', desc: 'Average 80%+ on quizzes', unlocked: avg >= 80 },
+      { title: 'Pronoun Master', desc: 'Complete all 6 lessons', unlocked: doneCount === LESSONS.length },
+    ];
+    const unlockedCount = achievements.filter((a) => a.unlocked).length;
+
+    document.getElementById('statLessons').textContent = `${doneCount} / ${LESSONS.length}`;
+    document.getElementById('statAvg').textContent = `${avg}%`;
+    document.getElementById('statAch').textContent = `${unlockedCount} / ${achievements.length}`;
+    document.getElementById('statProgress').textContent = `${pct}%`;
+    document.getElementById('dashBar').style.width = `${pct}%`;
+
+    achGrid.innerHTML = achievements
+      .map(
+        (a) => `
+      <div class="ach-card ${a.unlocked ? 'unlocked' : ''}">
+        <strong>${a.unlocked ? '🏆' : '🔒'} ${a.title}</strong>
+        <p style="color:var(--text-muted); font-size:0.88rem; margin-top:0.25rem;">${a.desc}</p>
+      </div>`
+      )
+      .join('');
+  }
+
+  scoresList.innerHTML = QUIZ_HISTORY.map(
+    (q) => `
+    <div class="example-item" style="display:flex; justify-content:space-between; align-items:center;">
+      <span>${q.title}</span>
+      <span class="pill">${q.score} (${q.pct}%)</span>
+    </div>`
+  ).join('');
+
+  render();
+});
