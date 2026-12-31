@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pronunciation Audio Lab — Proniva</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/main.css" />
+  <link rel="stylesheet" href="styles/pronouns.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand" aria-label="Proniva Home">
+        <span class="brand-icon" aria-hidden="true">P</span>
+        <span class="brand-name">Proniva</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="pronouns.html" class="nav-link">Pronouns</a>
+        <a href="conversations.html" class="nav-link">Conversations</a>
+        <a href="audio-lab.html" class="nav-link active">Audio Lab</a>
+      </nav>
+      <a href="pronouns.html" class="btn btn-outline">← Study Guide</a>
+    </div>
+  </header>
+
+  <main class="pronoun-main">
+    <section class="container">
+      <span class="badge"><span class="badge-dot"></span> Listening &amp; Speaking</span>
+      <h1>Pronunciation <span class="gradient-text">Audio Lab</span></h1>
+      <p class="hero-subtitle" style="margin-bottom: 1.5rem;">
+        Listen to clear pronunciation of key pronouns and example sentences to boost your grammar and speaking fluency.
+      </p>
+
+      <div class="filter-tabs" id="speedTabs" role="group" aria-label="Playback speed">
+        <button class="filter-tab" data-rate="0.75" type="button">0.75x Slow</button>
+        <button class="filter-tab active" data-rate="1" type="button">1.0x Normal</button>
+        <button class="filter-tab" data-rate="1.15" type="button">1.15x Natural</button>
+      </div>
+
+      <p id="audioStatus" style="color:#5eead4; min-height:1.4em; margin-bottom:1rem;" aria-live="polite"></p>
+      <div class="pronoun-cards-grid" id="audioGrid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>© 2026 Proniva.app — Pronunciation Audio Lab</p>
+      <a href="index.html">Back to Home ↑</a>
+    </div>
+  </footer>
+
+  <script src="scripts/audio-lab.js"></script>
+  <script src="scripts/a11y.js"></script>
+</body>
+</html>
