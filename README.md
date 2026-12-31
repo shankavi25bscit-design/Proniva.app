@@ -27,3 +27,4 @@ Then open [http://localhost:3000](http://localhost:3000) in your browser.
 13. **Prompt 13**: Create an advanced learning mode with complex sentences, challenging exercises, and grammar activities, run the application and push and commit into GitHub.
 14. **Prompt 14**: Design a personalized dashboard showing completed lessons, quiz scores, achievements and learning progress, run the application and push and commit into GitHub.
 15. **Prompt 15**: Add a progress tracking system with visual charts and performance reports for users, run the application and push and commit into GitHub.
+16. **Prompt 16**: Implement a gamification system with points, badges, rewards, and learning streaks, run the application and push and commit into GitHub.
