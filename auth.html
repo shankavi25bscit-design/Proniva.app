@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In &amp; Register — Proniva</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/main.css" />
+  <link rel="stylesheet" href="styles/auth.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand" aria-label="Proniva Home">
+        <span class="brand-icon" aria-hidden="true">P</span>
+        <span class="brand-name">Proniva</span>
+      </a>
+      <nav class="nav-links" aria-label="Auth Navigation">
+        <a href="index.html#home" class="nav-link">Home</a>
+        <a href="index.html#learning-options" class="nav-link">Learning Options</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-outline">← Back to Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <div class="hero-glow hero-glow-1" aria-hidden="true"></div>
+    <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
+
+    <section class="auth-container" aria-label="Account Authentication">
+      <div class="auth-intro">
+        <span class="badge">
+          <span class="badge-dot"></span>
+          Secure Proniva Account
+        </span>
+        <h1>Continue Your <span class="gradient-text">Proniva Journey</span></h1>
+        <p>
+          Sign in to sync your pronunciation streaks, vocabulary decks, and daily goals — or create a free account in seconds.
+        </p>
+        <ul class="auth-perks">
+          <li>✓ Salted scrypt password protection</li>
+          <li>✓ Instant inline validation &amp; strength meter</li>
+          <li>✓ Synced learning progress across sessions</li>
+        </ul>
+      </div>
+
+      <div class="auth-card">
+        <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+          <button class="auth-tab active" id="loginTab" type="button" role="tab" aria-selected="true" data-mode="login">
+            Sign In
+          </button>
+          <button class="auth-tab" id="registerTab" type="button" role="tab" aria-selected="false" data-mode="register">
+            Create Account
+          </button>
+        </div>
+
+        <div class="form-banner" id="formBanner" role="status" aria-live="polite"></div>
+
+        <!-- Login Form -->
+        <form id="loginForm" class="auth-form" novalidate>
+          <div class="field-group">
+            <label for="loginEmail">Email Address</label>
+            <input type="email" id="loginEmail" name="email" autocomplete="email" placeholder="you@example.com" required />
+            <span class="field-error" id="loginEmailError"></span>
+          </div>
+
+          <div class="field-group">
+            <label for="loginPassword">Password</label>
+            <div class="password-wrap">
+              <input type="password" id="loginPassword" name="password" autocomplete="current-password" placeholder="Enter your password" required />
+              <button type="button" class="toggle-pw" data-target="loginPassword" aria-label="Show password">Show</button>
+            </div>
+            <span class="field-error" id="loginPasswordError"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-full">Sign In to Proniva</button>
+        </form>
+
+        <!-- Registration Form -->
+        <form id="registerForm" class="auth-form hidden" novalidate>
+          <div class="field-group">
+            <label for="regName">Full Name</label>
+            <input type="text" id="regName" name="name" autocomplete="name" placeholder="Shankavi K." required />
+            <span class="field-error" id="regNameError"></span>
+          </div>
+
+          <div class="field-group">
+            <label for="regEmail">Email Address</label>
+            <input type="email" id="regEmail" name="email" autocomplete="email" placeholder="you@example.com" required />
+            <span class="field-error" id="regEmailError"></span>
+          </div>
+
+          <div class="field-group">
+            <label for="regPassword">Password</label>
+            <div class="password-wrap">
+              <input type="password" id="regPassword" name="password" autocomplete="new-password" placeholder="Min. 8 chars, upper, lower &amp; number" required />
+              <button type="button" class="toggle-pw" data-target="regPassword" aria-label="Show password">Show</button>
+            </div>
+            <div class="strength-meter" aria-hidden="true">
+              <div class="strength-bar" id="strengthBar"></div>
+            </div>
+            <span class="strength-label" id="strengthLabel">Password strength: Enter a password</span>
+            <span class="field-error" id="regPasswordError"></span>
+          </div>
+
+          <div class="field-group">
+            <label for="regConfirm">Confirm Password</label>
+            <div class="password-wrap">
+              <input type="password" id="regConfirm" name="confirmPassword" autocomplete="new-password" placeholder="Re-enter your password" required />
+              <button type="button" class="toggle-pw" data-target="regConfirm" aria-label="Show password">Show</button>
+            </div>
+            <span class="field-error" id="regConfirmError"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-full">Create Free Account</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="scripts/auth.js"></script>
+</body>
+</html>
