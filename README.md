@@ -1,14 +1,88 @@
-# Proniva.app
+# Proniva
 
-Modern language & pronunciation learning platform.
+People need an accessible way to improve their knowledge of pronoun practice and use it in everyday situations. This solution provides simple explanations and topic-based practice to support communication skills.
 
-## Running the Application
+---
+
+## Android APK
+
+- **App Name**: Proniva (`app.proniva.mobile`)
+- **GitHub Release APK**: [Download Proniva.apk](https://github.com/shankavi25bscit-design/Proniva.app/releases/download/v1.0.0-apk/Proniva.apk)
+- **Localhost APK (when server is running)**: `http://localhost:3000/downloads/Proniva.apk`
+
+### Installing the APK on Android
+1. Download `Proniva.apk` to your Android device.
+2. Open the downloaded file from your browser or file manager.
+3. Enable **Install unknown apps** if prompted, then tap **Install**.
+
+---
+
+## Technical Stack
+
+- **Frontend**: HTML5, CSS3 (responsive mobile/tablet/desktop + high-contrast accessibility), Vanilla JavaScript, Web Speech API (`speechSynthesis`)
+- **Backend**: Node.js (`http` server), `crypto` (`scryptSync` password hashing, `timingSafeEqual`, HMAC-SHA256 signed `HttpOnly` session cookies)
+- **Database**: Built-in `node:sqlite` (`data/proniva.db`) storing users, lesson progress, quiz scores, bookmarks, and achievements
+- **Mobile Packaging**: Capacitor 7 (`@capacitor/core`, `@capacitor/cli`, `@capacitor/android`)
+- **CI/CD**: GitHub Actions (`ubuntu-latest`, Node 20, Java 21, Gradle) building `app-debug.apk` and publishing `Proniva.apk` to GitHub Releases
+
+---
+
+## Features
+
+- **Homepage & Navigation**: Welcome hero, daily warmup spotlight, and filterable learning options.
+- **Authentication**: User-friendly login & registration with real-time validation, password strength meter, and direct email sign-in.
+- **Pronoun Learning Modules**:
+  - Core Pronoun Foundations & 5 separate learning cards (Personal, Possessive, Reflexive, Demonstrative, Relative)
+  - Dedicated Subject & Object Pronouns lesson and Possessive Pronouns lesson
+  - Beginner Mode (simple rules) & Advanced Mode (formal clauses like `who` vs. `whom`)
+- **Interactive Practice & Assessments**:
+  - 4-Option Multiple-Choice Quiz with automatic scoring and instant feedback
+  - Fill-in-the-Blanks exercises with hints and word bank
+  - Two-step Sentence Correction exercises
+  - Daily Pronoun Practice with learning goals and `+50 XP` daily challenge
+  - Real-Life Conversation Practice (School, Home, Workplace, Social)
+  - Comprehensive 10-question Final Assessment with per-category breakdown
+- **Audio & Accessibility**:
+  - Pronunciation Audio Lab with IPA phonetics and adjustable playback speed (`0.75x`, `1.0x`, `1.15x`)
+  - Keyboard skip-link, `:focus-visible` outlines, `A+` large text, High-Contrast mode, and `aria-live` screen reader announcements
+- **Dashboard, Gamification & Discovery**:
+  - Personalized Dashboard with weekly accuracy chart, skill breakdown, downloadable performance report, and smart lesson recommendations
+  - Gamification Hub with XP levels, daily streaks, badges, and rewards store
+  - Bookmarks manager for important/difficult topics and live Search across all content
+
+---
+
+## Workflow
+
+```mermaid
+flowchart LR
+  A["Home & Sign In"] --> B["Choose Mode (Beginner / Cards / Advanced)"]
+  B --> C["Topic Lessons & Audio Lab"]
+  C --> D["Practice (Quiz / Blanks / Correction / Conversations)"]
+  D --> E["Final Assessment"]
+  E --> F["Dashboard, Recommendations & Rewards"]
+```
+
+### Android APK Build Workflow
+1. `npm run build:www` copies `*.html`, `styles/`, and `scripts/` into `www/`.
+2. `npx cap sync android` syncs web assets into the Capacitor Android project.
+3. GitHub Actions (`.github/workflows/build-apk.yml`) runs `./gradlew assembleDebug` with Java 21 and publishes `Proniva.apk` to GitHub Releases.
+
+---
+
+## Running & Verification
 
 ```bash
 node server.js
 ```
 
-Then open [http://localhost:3000](http://localhost:3000) in your browser.
+Open [http://localhost:3000](http://localhost:3000) in your browser, or run the end-to-end verification suite:
+
+```bash
+node tests/verify.js
+```
+
+---
 
 ## Prompt History
 
@@ -37,9 +111,3 @@ Then open [http://localhost:3000](http://localhost:3000) in your browser.
 23. **Prompt 23**: Create a final assessment covering all pronoun types with automatic scoring and performance report, run the application and push and commit into GitHub.
 24. **Prompt 24**: Integrate a SQLite database (`node:sqlite`) to store user accounts, learning progress, quiz scores, bookmarks, and achievements, run the application and push and commit into GitHub.
 25. **Prompt 25**: Perform complete testing, fix errors, improve UI and performance, verify all features, run the final application and push and commit into GitHub.
-
-## Verification
-
-```bash
-node tests/verify.js
-```
