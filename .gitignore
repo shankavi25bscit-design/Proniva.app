@@ -3,3 +3,7 @@ node_modules/
 *.log
 data/users.json
 data/*.db*
+www/
+android/.gradle/
+android/app/build/
+android/build/
