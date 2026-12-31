@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Pronoun Quiz — Proniva</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/main.css" />
+  <link rel="stylesheet" href="styles/pronouns.css" />
+  <style>
+    .mcq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .mcq-opt { text-align: left; padding: 0.85rem 1rem; border-radius: 12px; border: 1px solid var(--border); background: var(--bg-elevated); color: var(--text); font-weight: 600; cursor: pointer; transition: border-color 0.2s, background 0.2s; }
+    .mcq-opt:hover:not(:disabled) { border-color: var(--primary); }
+    .mcq-opt.correct { border-color: #14b8a6; background: rgba(20, 184, 166, 0.2); color: #99f6e4; }
+    .mcq-opt.wrong { border-color: #f43f5e; background: rgba(244, 63, 94, 0.18); color: #fecdd3; }
+    @media (max-width: 640px) { .mcq-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand" aria-label="Proniva Home">
+        <span class="brand-icon" aria-hidden="true">P</span>
+        <span class="brand-name">Proniva</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="pronouns.html" class="nav-link">Pronouns</a>
+        <a href="quiz.html" class="nav-link active">Quiz</a>
+      </nav>
+      <a href="pronouns.html" class="btn btn-outline">← Study Guide</a>
+    </div>
+  </header>
+
+  <main class="pronoun-main">
+    <section class="container">
+      <span class="badge"><span class="badge-dot"></span> Interactive Assessment</span>
+      <h1>Pronoun <span class="gradient-text">Mastery Quiz</span></h1>
+      <p class="hero-subtitle" style="margin-bottom: 1.5rem;">
+        Answer 8 four-option questions with automatic scoring and instant feedback.
+      </p>
+
+      <div class="practice-card" id="quizCard">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+          <span class="section-eyebrow" id="qCounter">Question 1 of 8</span>
+          <span class="pill" id="qScore">Score: 0 / 8 (0%)</span>
+        </div>
+
+        <div class="progress-bar" aria-hidden="true">
+          <div class="progress-fill" id="qProgress" style="width: 12.5%"></div>
+        </div>
+
+        <p class="quiz-sentence" id="qPrompt"></p>
+        <div class="mcq-grid" id="qOptions"></div>
+        <p class="quiz-feedback" id="qFeedback" aria-live="polite"></p>
+
+        <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+          <button class="btn btn-primary" id="qNextBtn" type="button" disabled>Next Question →</button>
+          <button class="btn btn-outline" id="qRestartBtn" type="button">Restart Quiz</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>© 2026 Proniva.app — Interactive Pronoun Quiz</p>
+      <a href="index.html">Back to Home ↑</a>
+    </div>
+  </footer>
+
+  <script src="scripts/quiz.js"></script>
+</body>
+</html>
