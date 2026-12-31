@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rewards &amp; Streaks — Proniva</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/main.css" />
+  <link rel="stylesheet" href="styles/pronouns.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand" aria-label="Proniva Home">
+        <span class="brand-icon" aria-hidden="true">P</span>
+        <span class="brand-name">Proniva</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="pronouns.html" class="nav-link">Pronouns</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="gamification.html" class="nav-link active">Rewards</a>
+      </nav>
+      <a href="dashboard.html" class="btn btn-outline">← Dashboard</a>
+    </div>
+  </header>
+
+  <main class="pronoun-main">
+    <section class="container">
+      <span class="badge"><span class="badge-dot"></span> Gamification Hub</span>
+      <h1>Points, Badges &amp; <span class="gradient-text">Streaks</span></h1>
+      <p class="hero-subtitle" style="margin-bottom: 1.5rem;">
+        Earn XP for every practice session, grow your learning streak, unlock badges, and claim rewards.
+      </p>
+
+      <div class="definition-grid" style="margin-top: 0;">
+        <article class="def-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="option-tag">XP &amp; Level</span>
+            <span class="pill" id="levelPill">Level 2</span>
+          </div>
+          <h2 id="xpTotal" style="font-size:2rem; margin:0.5rem 0;">150 XP</h2>
+          <div class="progress-bar" style="margin-bottom: 1rem;">
+            <div class="progress-fill" id="xpBar" style="width: 50%"></div>
+          </div>
+          <button class="btn btn-primary" id="practiceXpBtn" type="button">+20 XP Quick Practice</button>
+        </article>
+
+        <article class="def-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="option-tag">Learning Streak</span>
+            <span class="streak" id="streakText">🔥 3-Day Streak</span>
+          </div>
+          <h2>Stay Consistent</h2>
+          <p style="margin-bottom: 1rem;">Check in daily to keep your streak alive and earn bonus XP.</p>
+          <button class="btn btn-outline" id="checkInBtn" type="button">Daily Check-In (+25 XP)</button>
+        </article>
+      </div>
+
+      <div class="pronoun-detail" style="margin-bottom: 2rem;">
+        <span class="section-eyebrow">Badges</span>
+        <h2>Unlockable Achievements</h2>
+        <div class="pronoun-cards-grid" id="badgesGrid" style="grid-template-columns: repeat(4, minmax(0, 1fr));"></div>
+      </div>
+
+      <div class="pronoun-detail">
+        <span class="section-eyebrow">Rewards Store</span>
+        <h2>Redeem Your XP</h2>
+        <div class="pronoun-cards-grid" id="rewardsGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>© 2026 Proniva.app — Gamification &amp; Rewards</p>
+      <a href="index.html">Back to Home ↑</a>
+    </div>
+  </footer>
+
+  <script src="scripts/gamification.js"></script>
+</body>
+</html>
