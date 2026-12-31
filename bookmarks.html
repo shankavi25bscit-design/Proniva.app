@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saved Bookmarks — Proniva</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/main.css" />
+  <link rel="stylesheet" href="styles/pronouns.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand" aria-label="Proniva Home">
+        <span class="brand-icon" aria-hidden="true">P</span>
+        <span class="brand-name">Proniva</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="pronouns.html" class="nav-link">Pronouns</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="bookmarks.html" class="nav-link active">Bookmarks</a>
+      </nav>
+      <a href="pronouns.html" class="btn btn-outline">← Study Guide</a>
+    </div>
+  </header>
+
+  <main class="pronoun-main">
+    <section class="container">
+      <span class="badge"><span class="badge-dot"></span> Quick Revisit</span>
+      <h1>Saved <span class="gradient-text">Bookmarks</span></h1>
+      <p class="hero-subtitle" style="margin-bottom: 1.5rem;">
+        Save important lessons and mark difficult topics so you can revisit them anytime.
+      </p>
+
+      <div class="pronoun-detail" style="margin-bottom: 2rem;">
+        <span class="section-eyebrow">Save a Lesson or Topic</span>
+        <form id="bmForm" style="display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center;">
+          <select id="bmTopic" style="padding:0.65rem 0.9rem; border-radius:10px; border:1px solid var(--border); background:var(--bg); color:var(--text);">
+            <option value="Pronoun Foundations|pronouns.html">Pronoun Foundations</option>
+            <option value="Subject & Object Pronouns|personal-pronouns.html">Subject &amp; Object Pronouns</option>
+            <option value="Possessive Pronouns|possessive-pronouns.html">Possessive Pronouns</option>
+            <option value="Beginner Mode|beginner.html">Beginner Mode</option>
+            <option value="Advanced Clauses (Who/Whom)|advanced.html">Advanced Clauses (Who/Whom)</option>
+            <option value="Sentence Correction|sentence-correction.html">Sentence Correction</option>
+          </select>
+          <select id="bmTag" style="padding:0.65rem 0.9rem; border-radius:10px; border:1px solid var(--border); background:var(--bg); color:var(--text);">
+            <option value="important">Important</option>
+            <option value="difficult">Difficult Topic</option>
+          </select>
+          <input type="text" id="bmNote" placeholder="Optional note (e.g. review 'whom')" style="flex:1; min-width:200px; padding:0.65rem 0.9rem; border-radius:10px; border:1px solid var(--border); background:var(--bg); color:var(--text);" />
+          <button type="submit" class="btn btn-primary">+ Save Bookmark</button>
+        </form>
+      </div>
+
+      <div class="filter-tabs" id="bmFilters" role="tablist">
+        <button class="filter-tab active" data-tag="all" type="button">All Saved</button>
+        <button class="filter-tab" data-tag="important" type="button">Important</button>
+        <button class="filter-tab" data-tag="difficult" type="button">Difficult Topics</button>
+      </div>
+
+      <div class="pronoun-cards-grid" id="bmGrid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>© 2026 Proniva.app — Saved Bookmarks</p>
+      <a href="index.html">Back to Home ↑</a>
+    </div>
+  </footer>
+
+  <script src="scripts/bookmarks.js"></script>
+</body>
+</html>
