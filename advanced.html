@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Advanced Learning Mode — Proniva</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/main.css" />
+  <link rel="stylesheet" href="styles/pronouns.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand" aria-label="Proniva Home">
+        <span class="brand-icon" aria-hidden="true">P</span>
+        <span class="brand-name">Proniva</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="pronouns.html" class="nav-link">Pronouns</a>
+        <a href="beginner.html" class="nav-link">Beginner</a>
+        <a href="advanced.html" class="nav-link active">Advanced</a>
+      </nav>
+      <a href="pronouns.html" class="btn btn-outline">← All Modules</a>
+    </div>
+  </header>
+
+  <main class="pronoun-main">
+    <section class="container pronoun-hero">
+      <span class="badge"><span class="badge-dot"></span> Mastery • Advanced Mode</span>
+      <h1>Complex <span class="gradient-text">Advanced Mode</span></h1>
+      <p class="hero-subtitle">
+        Tackle formal pronoun agreement, relative clauses, and nuanced complex sentences.
+      </p>
+
+      <div class="definition-grid">
+        <article class="def-card">
+          <span class="option-tag">Formal Grammar</span>
+          <h2>Who vs. Whom &amp; Whose</h2>
+          <p>Use <strong>who</strong> for subjects (he/she), <strong>whom</strong> for objects (him/her), and <strong>whose</strong> for possession.</p>
+          <div class="examples-list" style="margin-top:0.85rem;">
+            <div class="example-item">The linguist <mark>whom</mark> the university invited spoke brilliantly.</div>
+            <div class="example-item">The author <mark>whose</mark> book we studied visited today.</div>
+          </div>
+        </article>
+
+        <article class="def-card">
+          <span class="option-tag">Agreement &amp; Comparisons</span>
+          <h2>Complex Clauses</h2>
+          <p>Match pronouns to their true antecedent and complete implied verbs in comparisons.</p>
+          <div class="examples-list" style="margin-top:0.85rem;">
+            <div class="example-item">Neither the coach nor the players brought <mark>their</mark> gear.</div>
+            <div class="example-item">Elena speaks faster than <mark>I</mark> (speak).</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Grammar Activity: Clause Combiner -->
+    <section class="container types-section">
+      <div class="pronoun-detail">
+        <span class="section-eyebrow">Grammar Activity: Complex Clause Combiner</span>
+        <h3>Tap any pair of sentences to merge them with an advanced relative pronoun</h3>
+        <div class="examples-list" id="advCombineList"></div>
+      </div>
+    </section>
+
+    <!-- Challenging Exercises -->
+    <section class="container practice-section">
+      <div class="practice-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+          <span class="section-eyebrow" id="advCounter">Challenge 1 of 5</span>
+          <span class="pill" id="advScore">Score: 0 / 5</span>
+        </div>
+        <p class="quiz-sentence" id="advPrompt"></p>
+        <div class="quiz-options" id="advOptions"></div>
+        <p class="quiz-feedback" id="advFeedback" aria-live="polite"></p>
+        <div style="display:flex; gap:0.75rem;">
+          <button class="btn btn-primary" id="advNextBtn" type="button">Next Challenge →</button>
+          <button class="btn btn-outline" id="advResetBtn" type="button">Restart</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>© 2026 Proniva.app — Advanced Learning Mode</p>
+      <a href="index.html">Back to Home ↑</a>
+    </div>
+  </footer>
+
+  <script src="scripts/advanced.js"></script>
+</body>
+</html>
