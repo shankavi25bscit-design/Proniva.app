@@ -132,14 +132,32 @@ mark {
 }
 
 @media (max-width: 960px) {
-  .pronoun-cards-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .pronoun-cards-grid,
+  #badgesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
 }
 
 @media (max-width: 640px) {
-  .pronoun-cards-grid {
-    grid-template-columns: 1fr;
+  .pronoun-main {
+    padding: 2.25rem 0 3rem;
+  }
+
+  .pronoun-cards-grid,
+  #badgesGrid,
+  #beginnerGrid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .def-card,
+  .pronoun-detail,
+  .practice-card {
+    padding: 1.25rem;
+  }
+
+  .quiz-opt {
+    width: 100%;
+    text-align: center;
   }
 }
 
